@@ -14,6 +14,10 @@ spec:
       labels:
         app: notification-service
     spec:
+      volumes:
+      - name: pv-storage
+        persistentVolumeClaim:
+          claimName: pvc-storage
       containers:
       - name: notification-service
         image: tdk785/spring-boot-notification-service:latest
@@ -22,4 +26,7 @@ spec:
         env:
         - name: ACTIVITY_URL
           value: "http://activity-service:8083"
+        volumeMounts:
+        - mountPath: "/usr/share/server/html"
+          name: pv-storage
 

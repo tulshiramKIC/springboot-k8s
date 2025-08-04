@@ -14,8 +14,16 @@ spec:
       labels:
         app: activity-service
     spec:
+      volumes:
+      - name: pv-storage
+        persistentVolumeClaim:
+          claimName: pvc-storage
       containers:
       - name: activity-service
         image: tdk785/spring-boot-activity-service:latest
         ports:
         - containerPort: 8083
+        volumeMounts:
+        - mountPath: "/usr/share/server/html"
+          name: pv-storage
+

@@ -14,6 +14,10 @@ spec:
       labels:
         app: employee-service
     spec:
+      volumes:
+      - name: pv-storage
+        persistentVolumeClaim:
+          claimName: pvc-storage
       containers:
       - name: employee-service
         image: tdk785/spring-boot-employee-service:latest
@@ -24,3 +28,6 @@ spec:
           value: http://notification-service:8082
         - name: ACTIVITY_URL
           value: http://activity-service:8083
+        volumeMounts:
+        - mountPath: "/usr/share/server/html"
+          name: pv-storage
